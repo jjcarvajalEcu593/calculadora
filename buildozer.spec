@@ -53,8 +53,6 @@ android.ndk = 25b
 # (int) Android NDK API to use. This is the minimum API your app will support, it should usually match android.minapi.
 android.ndk_api = 21
 
-# (str) Versión de build-tools de Android (evita que tome la versión rc más nueva)
-android.build_tools_version = 33.0.2
 
 # (bool) If True, then automatically accept SDK license agreements.
 android.accept_sdk_license = True
