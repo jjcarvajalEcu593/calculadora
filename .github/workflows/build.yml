@@ -42,9 +42,18 @@ jobs:
           python -m pip install --upgrade pip wheel setuptools
           pip install --upgrade buildozer cython==0.29.36
 
-      - name: Build APK with Buildozer
+      - name: Construir APK con Buildozer
         run: |
+          # Primer intento: descarga el SDK (puede fallar por build-tools rc, es esperado)
+          buildozer android debug || true
+          # Instalar versiones estables de build-tools y plataforma
+          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" \
+            "platform-tools" "build-tools;34.0.0" "platforms;android-33"
+          # Segundo intento: ahora ya hay build-tools estable
           buildozer android debug
+
+
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
