@@ -23,13 +23,13 @@ version = 0.1
 
 # (list) Application requirements
 # Si usas KivyMD 0.104.2 con Kivy 2.1.0, deja que python-for-android arme python3 y hostpython3
-requirements = python3,kivy==2.1.0,kivymd==0.104.2,sqlite3
+requirements = python3,kivy==2.3.1,kivymd==1.2.0,pillow,sqlite3,sdl2_ttf==2.0.15
 
 # (str) Presplash of the application
-presplash.filename = %(source.dir)s/calcu.jpeg
+presplash.filename = %(source.dir)s/calcu.png
 
 # (str) Icon of the application
-icon.filename = %(source.dir)s/calcu.jpeg
+icon.filename = %(source.dir)s/calcu.png
 
 # (list) Supported orientations
 orientation = portrait
@@ -52,6 +52,9 @@ android.ndk = 25b
 
 # (int) Android NDK API to use. This is the minimum API your app will support, it should usually match android.minapi.
 android.ndk_api = 21
+
+# (str) Versión de build-tools de Android (evita que tome la versión rc más nueva)
+android.build_tools_version = 33.0.2
 
 # (bool) If True, then automatically accept SDK license agreements.
 android.accept_sdk_license = True
