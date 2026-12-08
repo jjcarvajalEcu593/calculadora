@@ -13,7 +13,7 @@ package.domain = org.test
 source.dir = .
 
 # (list) Source files to include (let empty to include all the files)
-source.include_exts = py,png,jpg,kv,atlas
+source.include_exts = py,png,jpg,jpeg,kv,atlas
 
 # (list) List of inclusions using pattern matching
 #source.include_patterns = assets/*,images/*.png
@@ -44,10 +44,10 @@ requirements = python3==3.7.6,hostpython3==3.7.6,kivy==2.1.0,kivymd==0.104.2,sql
 # requirements.source.kivy = ../../kivy
 
 # (str) Presplash of the application
-presplash.filename = %(source.dir)s/calcu.png
+presplash.filename = %(source.dir)s/calcu.jpeg
 
 # (str) Icon of the application
-icon.filename = %(source.dir)s/calcu.png
+icon.filename = %(source.dir)s/calcu.jpeg
 
 # (list) Supported orientations
 # Valid options are: landscape, portrait, portrait-reverse or landscape-reverse
