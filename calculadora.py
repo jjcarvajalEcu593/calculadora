@@ -43,7 +43,8 @@ def _evaluar_nodo(nodo):
 
 class Historial:
     def __init__(self, db_path: Path = DB_PATH):
-        self.db_path = db_path
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._inicializar_tabla()
 
     def _conectar(self):
