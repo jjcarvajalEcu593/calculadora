@@ -7,13 +7,21 @@ from kivymd.uix.dialog import MDDialog
 from kivymd.uix.gridlayout import MDGridLayout
 from kivymd.uix.textfield import MDTextField
 
+from pathlib import Path
+from kivy.utils import platform
+
 from calculadora import Historial, evaluar_expresion
 
 
 class CalculadoraApp(MDApp):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.db = Historial()
+        ruta_db = (
+            Path(self.user_data_dir) / "historial_calculadora.db"
+            if platform == "android"
+            else Path("historial_calculadora.db")
+        )
+        self.db = Historial(ruta_db)
         self.dialogo_historial = None
 
     def build(self):
