@@ -50,6 +50,16 @@ jobs:
 
       - name: Construir APK con Buildozer
         run: |
+          java -version
+          buildozer android debug || true
+          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          AIDL_BIN="$(find /usr /opt /home -name aidl -type f 2>/dev/null | head -n 1)"
+          echo "AIDL encontrado: ${AIDL_BIN:-ninguno}"
+          if [ -n "$AIDL_BIN" ] && [ -d "$SDK_DIR" ]; then
+            mkdir -p "$SDK_DIR/build-tools/34.0.0"
+            cp "$AIDL_BIN" "$SDK_DIR/build-tools/34.0.0/aidl"
+            chmod +x "$SDK_DIR/build-tools/34.0.0/aidl"
+          fi
           buildozer android debug
 
       - name: Upload APK artifact
