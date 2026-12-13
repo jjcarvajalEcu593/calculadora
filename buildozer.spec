@@ -8,8 +8,10 @@ source.include_exts = py,png,jpg,jpeg,kv,atlas
 source.exclude_dirs = tests, bin, venv, .git, .github
 version = 0.1
 
-requirements = python3,kivy==2.3.1,kivymd==1.2.0,pillow==10.4.0,sqlite3,sdl2_ttf==2.0.15
+# Deja que python-for-android resuelva las recetas compatibles de pillow y sdl2
+requirements = python3,kivy==2.3.1,kivymd==1.2.0,pillow,sqlite3
 
+# Asegúrate de que el archivo de imagen exista con este nombre en la raíz del proyecto
 presplash.filename = %(source.dir)s/calcu.png
 icon.filename = %(source.dir)s/calcu.png
 orientation = portrait
