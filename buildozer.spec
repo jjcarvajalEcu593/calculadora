@@ -19,6 +19,7 @@ android.api = 33
 android.minapi = 21
 android.ndk = 25b
 android.ndk_api = 21
+android.build_tools_version = 34.0.0
 android.accept_sdk_license = True
 android.archs = arm64-v8a
 android.allow_backup = True
