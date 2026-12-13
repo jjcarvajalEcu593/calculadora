@@ -1,5 +1,8 @@
 [app]
 
+android.sdk_path = /home/runner/android-sdk
+android.skip_update = True
+
 title = Calculadora
 package.name = calculadora
 package.domain = org.test
