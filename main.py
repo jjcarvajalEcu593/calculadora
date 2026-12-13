@@ -16,13 +16,16 @@ from calculadora import Historial, evaluar_expresion
 class CalculadoraApp(MDApp):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self.db = None
+        self.dialogo_historial = None
+
+    def on_start(self):
         ruta_db = (
             Path(self.user_data_dir) / "historial_calculadora.db"
             if platform == "android"
             else Path("historial_calculadora.db")
         )
         self.db = Historial(ruta_db)
-        self.dialogo_historial = None
 
     def build(self):
         self.title = "Calculadora KivyMD"
