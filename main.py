@@ -27,6 +27,15 @@ class CalculadoraApp(MDApp):
         )
         self.db = Historial(ruta_db)
 
+    def _asegurar_db(self):
+        if self.db is None:
+            ruta_db = (
+                Path(self.user_data_dir) / "historial_calculadora.db"
+                if platform == "android"
+                else Path("historial_calculadora.db")
+            )
+            self.db = Historial(ruta_db)
+            
     def build(self):
         self.title = "Calculadora KivyMD"
         self.theme_cls.theme_style = "Dark"
