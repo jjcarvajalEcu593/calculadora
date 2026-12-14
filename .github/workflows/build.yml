@@ -19,10 +19,11 @@ jobs:
           path: |
             .buildozer
             ~/.buildozer
-          key: ${{ runner.os }}-v8-buildozer-api33-bt34-${{ hashFiles('buildozer.spec') }}
+            ~/android-sdk
+          key: ${{ runner.os }}-v9-buildozer-api33-${{ hashFiles('buildozer.spec') }}
           restore-keys: |
-            ${{ runner.os }}-v8-buildozer-api33-bt34-
-            ${{ runner.os }}-v8-
+            ${{ runner.os }}-v9-buildozer-api33-
+            ${{ runner.os }}-v9-
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,7 +31,7 @@ jobs:
           python-version: '3.10'
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -39,9 +40,24 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
+            git zip unzip autoconf libtool pkg-config \
             zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 \
             cmake libffi-dev libssl-dev lld
+
+      - name: Install Android SDK components (build-tools with aidl)
+        run: |
+          SDK_ROOT="$HOME/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          if [ ! -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdtools.zip
+            unzip -q /tmp/cmdtools.zip -d "$SDK_ROOT/cmdline-tools"
+            mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+            rm -f /tmp/cmdtools.zip
+          fi
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses > /dev/null
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" \
+            "platform-tools" "build-tools;34.0.0" "platforms;android-33"
+          ls -la "$SDK_ROOT/build-tools/34.0.0/aidl"
 
       - name: Install Buildozer and Cython
         run: |
@@ -50,6 +66,15 @@ jobs:
 
       - name: Construir APK con Buildozer
         run: |
+          buildozer android debug || true
+          B_SDK="$HOME/.buildozer/android/platform/android-sdk"
+          G_SDK="$HOME/android-sdk"
+          if [ -d "$B_SDK" ]; then
+            mkdir -p "$B_SDK/build-tools" "$B_SDK/platforms"
+            cp -rn "$G_SDK/build-tools/." "$B_SDK/build-tools/" 2>/dev/null || true
+            cp -rn "$G_SDK/platforms/." "$B_SDK/platforms/" 2>/dev/null || true
+            ls -la "$B_SDK/build-tools/34.0.0/aidl" || true
+          fi
           buildozer android debug
 
       - name: Upload APK artifact
